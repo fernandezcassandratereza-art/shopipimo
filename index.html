@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Bunny Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #ffb6d9;
+  --secondary: #ffe6f2;
+  --text: #444;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--secondary);
+  color: var(--text);
+  text-align: center;
+}
+
+header {
+  background: var(--primary);
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px auto;
+  border-radius: 20px;
+  width: 250px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button {
+  background: var(--primary);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+}
+
+.admin-panel {
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border-radius: 20px;
+  display: none;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+footer {
+  margin-top: 40px;
+  padding: 15px;
+}
+</style>
+</head>
+<body>
+
+<header id="siteTitle">🐰 Cute Bunny Shop</header>
+
+<div class="container">
+  <h2 id="siteDesc">Welcome to my super cute pastel shop! 💖</h2>
+
+  <div class="card">
+    <h3>🌸 Pastel Hoodie</h3>
+    <p>$20</p>
+    <button>Buy Now</button>
+  </div>
+
+  <div class="card">
+    <h3>🧸 Cute Plushie</h3>
+    <p>$15</p>
+    <button>Buy Now</button>
+  </div>
+
+  <button onclick="toggleAdmin()">⚙️ Admin Settings</button>
+
+  <div class="admin-panel" id="adminPanel">
+    <h3>Customize Website</h3>
+    <input type="text" id="newTitle" placeholder="New Site Title"><br>
+    <input type="text" id="newDesc" placeholder="New Description"><br>
+    <input type="color" id="primaryColor"><br>
+    <button onclick="saveSettings()">Save Changes</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 Cute Shop 💕
+</footer>
+
+<script>
+function toggleAdmin() {
+  const panel = document.getElementById("adminPanel");
+  panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+
+function saveSettings() {
+  const title = document.getElementById("newTitle").value;
+  const desc = document.getElementById("newDesc").value;
+  const color = document.getElementById("primaryColor").value;
+
+  if(title) {
+    document.getElementById("siteTitle").innerText = title;
+    localStorage.setItem("siteTitle", title);
+  }
+
+  if(desc) {
+    document.getElementById("siteDesc").innerText = desc;
+    localStorage.setItem("siteDesc", desc);
+  }
+
+  if(color) {
+    document.documentElement.style.setProperty('--primary', color);
+    localStorage.setItem("primaryColor", color);
+  }
+}
+
+window.onload = function() {
+  if(localStorage.getItem("siteTitle")) {
+    document.getElementById("siteTitle").innerText = localStorage.getItem("siteTitle");
+  }
+
+  if(localStorage.getItem("siteDesc")) {
+    document.getElementById("siteDesc").innerText = localStorage.getItem("siteDesc");
+  }
+
+  if(localStorage.getItem("primaryColor")) {
+    document.documentElement.style.setProperty('--primary', localStorage.getItem("primaryColor"));
+  }
+}
+</script>
+
+</body>
+</html>
